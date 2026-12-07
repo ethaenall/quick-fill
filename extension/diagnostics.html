@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick Fill · Performance & logs</title>
+<style>
+  :root { color-scheme:light dark; font:14px -apple-system,system-ui,sans-serif; }
+  body { margin:40px auto; padding:0 24px 40px; max-width:960px; line-height:1.5; }
+  h1 { font-size:28px; margin:0; letter-spacing:-.6px; } h2 { margin:30px 0 10px; font-size:18px; }
+  p { margin:8px 0; } .muted,small { color:light-dark(#60636a,#a7abb3); }
+  header { display:flex; gap:24px; justify-content:space-between; align-items:center; }
+  button { border:1px solid #8886; background:#8881; color:inherit; border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:24px 0; }
+  .card { padding:16px; background:#8881; border:1px solid #8882; border-radius:12px; }
+  .card b { display:block; font-size:27px; font-variant-numeric:tabular-nums; } .card span { font-size:12px; }
+  .table { overflow:auto; } table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  th,td { padding:10px 12px; text-align:left; border-bottom:1px solid #8883; white-space:nowrap; }
+  th { color:light-dark(#60636a,#a7abb3); font-size:12px; font-weight:500; }
+  td:not(:first-child),th:not(:first-child) { text-align:right; }
+  #status { min-height:21px; } #events { max-height:350px; overflow:auto; }
+  .warning { color:light-dark(#985300,#ffbc67); }
+  @media(max-width:650px) { body { margin-top:24px; padding:0 14px 30px; } .cards { grid-template-columns:repeat(2,1fr); } header { align-items:flex-start; } }
+</style>
+<header><div><h1>Performance & logs</h1><p class="muted">Quick Fill · local diagnostics</p></div><button id="refresh">Refresh</button></header>
+<p id="status" role="status">Reading helper diagnostics…</p>
+<div class="cards">
+  <div class="card"><b id="filled">—</b><span>Verified code insertions</span></div>
+  <div class="card"><b id="failed">—</b><span>Insertion failures</span></div>
+  <div class="card"><b id="waits">—</b><span>Code waits started</span></div>
+  <div class="card"><b id="memory">—</b><span>Helper resident memory</span></div>
+</div>
+<p id="period" class="muted"></p><p id="process" class="muted"></p>
+<small>Insertion means the complete code was present immediately after filling. Website acceptance is not measured. Earlier usage counters stay in the popup; diagnostics begin with this version.</small>
+<h2>Sources</h2><div class="table"><table><thead><tr><th>Source</th><th>State</th><th>Last observed</th></tr></thead><tbody id="sources"></tbody></table></div>
+<h2>Measured latency</h2>
+<p class="muted">Median and p95 use the latest 256 samples per row. Count, mean and maximum cover the tracking period. Helper lookups include time waiting for a code; source reads measure local processing. Fill timing runs from code-box detection to insertion, including any confirmation wait.</p>
+<div class="table"><table><thead><tr><th>Operation / source / outcome</th><th>Count</th><th>Median</th><th>p95</th><th>Mean</th><th>Max</th></tr></thead><tbody id="timings"></tbody></table></div>
+<h2>Recent events</h2><p class="muted">Latest 60 events. No codes, passwords, message contents, site names or account details are recorded.</p>
+<div id="events" class="table"><table><thead><tr><th>Time</th><th>Event</th><th>Source</th><th>Outcome</th><th>Duration</th><th>Reason</th></tr></thead><tbody id="eventRows"></tbody></table></div>
+<h2>Local storage</h2>
+<p class="muted">Diagnostics persist across helper restarts. Logs rotate at 128 KiB with three backups; daily aggregates retain 30 UTC days. Files live in <code>~/.safari-autofill/diagnostics/</code>. Nothing is uploaded.</p>
+<script src="diagnostics.js"></script>
+</html>

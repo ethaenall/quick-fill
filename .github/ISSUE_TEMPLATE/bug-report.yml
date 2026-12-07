@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a bug in the extension, native helper, installer, or docs using synthetic data.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use only invented data. If Quick Fill shared data with the wrong site, skipped approval, or exposed a credential, [report it privately](https://github.com/ethaenall/quick-fill/security/policy) instead of opening an issue. Never post real emails, codes, tokens, OAuth JSON files, or helper configs.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform and browser
+      options:
+        - Safari on macOS
+        - Chrome on Windows
+        - Edge on Windows
+        - Offline demo
+        - Build / CI / Source setup
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Quick Fill commit or version, OS, and browser versions
+      placeholder: e.g. 0.7.2, macOS 15.x, Safari 18.x
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce (with synthetic data)
+      description: Include the active source, approval mode, and minimal synthetic HTML or message text if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior
+    validations:
+      required: true

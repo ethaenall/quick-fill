@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>harness</title>
+<body>
+<div id="page"></div>
+<script>
+  // Stub of the WebExtension API + open shadow roots so the test can inspect the widget.
+  // the preview pane is a hidden tab; act like a visible Safari tab
+  Object.defineProperty(document, 'hidden', { get: () => false });
+  const orig = Element.prototype.attachShadow;
+  Element.prototype.attachShadow = function (o) { return orig.call(this, { ...o, mode: 'open' }); };
+  const mode = new URLSearchParams(location.search).get('mode') || 'chip';
+  window.__calls = [];
+  const settings = { profileMode: mode, autoOtp: true, useLocalModel: false, disabledHosts: [], plusAddress: false, autoSensitive: false, passwordButton: true };
+  const profile = { firstName: 'Ada', lastName: 'Lovelace', email: 'ada@example.com', username: 'ada_l', phone: '(415) 555-0134', dob: '1990-03-07', street: '12 Analytical Way', city: 'London', state: 'California', zip: '94107', country: 'United States', company: 'Engines Inc' };
+  window.browser = {
+    runtime: {
+      sendMessage: async (m) => {
+        window.__calls.push(m.type);
+        if (m.type === 'getSettings') return settings;
+        if (m.type === 'getCode') return { ok: true, found: true, code: '482913', brandMatch: new URLSearchParams(location.search).get('brand') !== '0', source: 'messages', from: '22000' };
+        if (m.type === 'classify') return { ok: true, labels: {} };
+        if (m.type === 'gmailConfig') return { enabled: true, mode: 'browser', account: 'ada@example.com', autoCheck: true };
+        if (m.type === 'stat') { (window.__stats ||= []).push([m.kind, m.n]); return; }
+        if (m.type === 'ingest') { window.__ingested.push(...m.items); return { ok: true }; }
+      },
+      onMessage: { addListener() {} },
+    },
+    storage: { local: { get: async () => ({ profile, clsCache: {} }), set: async () => {} } },
+  };
+  const page = new URLSearchParams(location.search).get('page') || 'signup';
+  window.__ingested = [];
+  if (page === 'gmail') window.addEventListener('DOMContentLoaded', () => QFGmail.watch(browser));
+  const gmTitle = (msAgo) => { const d = new Date(Date.now() - msAgo); return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }); };
+  window.__gmRow = (name, email, subject, snippet, msAgo) => `<tr class="zA" role="row"><td><span email="${email}" name="${name}">${name}</span></td><td><span class="bog">${subject}</span> - <span class="y2">${snippet}</span></td><td class="xW"><span title="${gmTitle(msAgo)}">time</span></td></tr>`;
+  const pages = {
+    signup: `<form>
+      <label for="a">First name</label><input id="a" name="fname">
+      <input name="lname" placeholder="Last name">
+      <input type="email" name="x1">
+      <input name="user_handle" placeholder="Choose a username">
+      <input placeholder="Mobile number" maxlength="10">
+      <label>Birthday <input type="date" name="birth_date"></label>
+      <input name="addr" placeholder="Street address">
+      <input name="cty" aria-label="City">
+      <select name="state"><option value="">Select</option><option value="NY">New York</option><option value="CA">California</option></select>
+      <input name="postal_code">
+      <select name="country_code"><option value="">-</option><option value="GB">United Kingdom</option><option value="US">United States of America</option></select>
+      <input name="promo_code" placeholder="Promo code">
+      <input type="password" name="pw"><input type="password" name="pw2">
+      <input name="honeypot" style="position:absolute;left:-9999px" tabindex="-1">
+      <input name="trap" style="opacity:0" >
+    </form>`,
+    otp: `<h3>Enter the 6-digit code</h3><div id="boxes">${'<input maxlength="1" inputmode="numeric" style="width:30px">'.repeat(6)}</div>`,
+    single: `<input name="verification_code" maxlength="6" inputmode="numeric" placeholder="Code">`,
+    northwest: `<h2>You're almost there!</h2><p>We sent a verification code to the email on file.</p><input type="text" placeholder="Please enter your code here"><button>Sign in</button>`,
+    weird: `<input name="q7" placeholder="Zeitzone / Ihr Vorname">`,
+    gmail: `<button aria-label="Google Account: Ada (ada@example.com)"></button><div role="main"><table><tbody id="inbox">${__gmRow('Northwest Registered Agent', 'support@northwestregisteredagent.com', 'Your Verification Code', 'Your code is 479100', 2 * 60_000)}${__gmRow('Old Newsletter', 'news@old.example', 'Weekly digest', 'Use code 9999 for 10% off', 3 * 3600_000)}<tr class="zA" role="row"><td>No time row</td></tr></tbody></table></div>`,
+  };
+  document.getElementById('page').innerHTML = pages[page];
+</script>
+<script>
+  // load the real extension scripts fresh every time (no browser cache), in order
+  const v = Date.now();
+  document.write(`<script src="../extension/shared.js?v=${v}"><\/script><script src="../extension/content.js?v=${v}"><\/script>`);
+</script>

@@ -1,0 +1,653 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		112026110000000000000003 /* diagnostics.html in Resources */ = {isa = PBXBuildFile; fileRef = 112026110000000000000001 /* diagnostics.html */; };
+		112026110000000000000004 /* diagnostics.js in Resources */ = {isa = PBXBuildFile; fileRef = 112026110000000000000002 /* diagnostics.js */; };
+		AACA2812307066130076BA37 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AACA2811307066130076BA37 /* AppDelegate.swift */; };
+		AACA2816307066130076BA37 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = AACA2814307066130076BA37 /* Main.html */; };
+		AACA2818307066130076BA37 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = AACA2817307066130076BA37 /* Icon.png */; };
+		AACA281A307066130076BA37 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = AACA2819307066130076BA37 /* Style.css */; };
+		AACA281C307066130076BA37 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = AACA281B307066130076BA37 /* Script.js */; };
+		AACA281E307066130076BA37 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AACA281D307066130076BA37 /* ViewController.swift */; };
+		AACA2821307066130076BA37 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AACA281F307066130076BA37 /* Main.storyboard */; };
+		AACA2823307066140076BA37 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AACA2822307066140076BA37 /* Assets.xcassets */; };
+		AACA282A307066140076BA37 /* Quick Fill Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AACA2829307066140076BA37 /* Quick Fill Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AACA282F307066140076BA37 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = AACA282E307066140076BA37 /* SafariWebExtensionHandler.swift */; };
+		ABCD99910000000000000001 /* Peer.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCD99910000000000000002; };
+		AACA2844307066140076BA37 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = AACA283B307066140076BA37 /* popup.js */; };
+		BBCB2845307066140076BA37 /* channel.js in Resources */ = {isa = PBXBuildFile; fileRef = BBCB283C307066140076BA37 /* channel.js */; };
+		AACA2845307066140076BA37 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = AACA283C307066140076BA37 /* background.js */; };
+		AACA2846307066140076BA37 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = AACA283D307066140076BA37 /* popup.html */; };
+		AACA2847307066140076BA37 /* options.js in Resources */ = {isa = PBXBuildFile; fileRef = AACA283E307066140076BA37 /* options.js */; };
+		AACA2848307066140076BA37 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = AACA283F307066140076BA37 /* icons */; };
+		AACA2849307066140076BA37 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = AACA2840307066140076BA37 /* manifest.json */; };
+		AACA284A307066140076BA37 /* options.html in Resources */ = {isa = PBXBuildFile; fileRef = AACA2841307066140076BA37 /* options.html */; };
+		AACA284B307066140076BA37 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = AACA2842307066140076BA37 /* content.js */; };
+		AACA284C307066140076BA37 /* shared.js in Resources */ = {isa = PBXBuildFile; fileRef = AACA2843307066140076BA37 /* shared.js */; };
+		ABCD10000000000000000000 /* review.html in Resources */ = {isa = PBXBuildFile; fileRef = ABCD00000000000000000000; };
+		ABCD10000000000000000001 /* review.js in Resources */ = {isa = PBXBuildFile; fileRef = ABCD00000000000000000001; };
+		ABCD10000000000000000002 /* trusted.css in Resources */ = {isa = PBXBuildFile; fileRef = ABCD00000000000000000002; };
+		ABCD10000000000000000003 /* setup.html in Resources */ = {isa = PBXBuildFile; fileRef = ABCD00000000000000000003; };
+		ABCD10000000000000000004 /* setup.js in Resources */ = {isa = PBXBuildFile; fileRef = ABCD00000000000000000004; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AACA282B307066140076BA37 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AACA2806307066130076BA37 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AACA2828307066140076BA37;
+			remoteInfo = "Quick Fill Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AACA2836307066140076BA37 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				AACA282A307066140076BA37 /* Quick Fill Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		112026110000000000000001 /* diagnostics.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = diagnostics.html; path = ../../../extension/diagnostics.html; sourceTree = "<group>"; };
+		112026110000000000000002 /* diagnostics.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = diagnostics.js; path = ../../../extension/diagnostics.js; sourceTree = "<group>"; };
+		AACA280E307066130076BA37 /* Quick Fill.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Quick Fill.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		AACA2811307066130076BA37 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		AACA2815307066130076BA37 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		AACA2817307066130076BA37 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		AACA2819307066130076BA37 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		AACA281B307066130076BA37 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		AACA281D307066130076BA37 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		AACA2820307066130076BA37 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		AACA2822307066140076BA37 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AACA2824307066140076BA37 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AACA2829307066140076BA37 /* Quick Fill Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Quick Fill Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		AACA282E307066140076BA37 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		ABCD99910000000000000002 /* Peer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../../../native/mac/Peer.swift"; sourceTree = "<group>"; };
+		AACA2830307066140076BA37 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AACA283B307066140076BA37 /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = popup.js; path = ../../../extension/popup.js; sourceTree = "<group>"; };
+		BBCB283C307066140076BA37 /* channel.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = channel.js; path = ../../../extension/channel.js; sourceTree = "<group>"; };
+		AACA283C307066140076BA37 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../../extension/background.js; sourceTree = "<group>"; };
+		AACA283D307066140076BA37 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = popup.html; path = ../../../extension/popup.html; sourceTree = "<group>"; };
+		AACA283E307066140076BA37 /* options.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = options.js; path = ../../../extension/options.js; sourceTree = "<group>"; };
+		AACA283F307066140076BA37 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = ../../../extension/icons; sourceTree = "<group>"; };
+		AACA2840307066140076BA37 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../extension/manifest.json; sourceTree = "<group>"; };
+		AACA2841307066140076BA37 /* options.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = options.html; path = ../../../extension/options.html; sourceTree = "<group>"; };
+		AACA2842307066140076BA37 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = content.js; path = ../../../extension/content.js; sourceTree = "<group>"; };
+		AACA2843307066140076BA37 /* shared.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = shared.js; path = ../../../extension/shared.js; sourceTree = "<group>"; };
+		ABCD00000000000000000000 /* review.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = review.html; path = ../../../extension/review.html; sourceTree = "<group>"; };
+		ABCD00000000000000000001 /* review.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = review.js; path = ../../../extension/review.js; sourceTree = "<group>"; };
+		ABCD00000000000000000002 /* trusted.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = trusted.css; path = ../../../extension/trusted.css; sourceTree = "<group>"; };
+		ABCD00000000000000000003 /* setup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = setup.html; path = ../../../extension/setup.html; sourceTree = "<group>"; };
+		ABCD00000000000000000004 /* setup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = setup.js; path = ../../../extension/setup.js; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AACA280B307066130076BA37 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		AACA2826307066140076BA37 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AACA2805307066130076BA37 = {
+			isa = PBXGroup;
+			children = (
+				AACA2810307066130076BA37 /* Quick Fill */,
+				AACA282D307066140076BA37 /* Quick Fill Extension */,
+				AACA280F307066130076BA37 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AACA280F307066130076BA37 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AACA280E307066130076BA37 /* Quick Fill.app */,
+				AACA2829307066140076BA37 /* Quick Fill Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AACA2810307066130076BA37 /* Quick Fill */ = {
+			isa = PBXGroup;
+			children = (
+				AACA2811307066130076BA37 /* AppDelegate.swift */,
+				AACA281D307066130076BA37 /* ViewController.swift */,
+				AACA281F307066130076BA37 /* Main.storyboard */,
+				AACA2822307066140076BA37 /* Assets.xcassets */,
+				AACA2824307066140076BA37 /* Info.plist */,
+				AACA2813307066130076BA37 /* Resources */,
+			);
+			path = "Quick Fill";
+			sourceTree = "<group>";
+		};
+		AACA2813307066130076BA37 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AACA2814307066130076BA37 /* Main.html */,
+				AACA2817307066130076BA37 /* Icon.png */,
+				AACA2819307066130076BA37 /* Style.css */,
+				AACA281B307066130076BA37 /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AACA282D307066140076BA37 /* Quick Fill Extension */ = {
+			isa = PBXGroup;
+			children = (
+				AACA283A307066140076BA37 /* Resources */,
+				AACA282E307066140076BA37 /* SafariWebExtensionHandler.swift */,
+		ABCD99910000000000000002 /* Peer.swift */,
+				AACA2830307066140076BA37 /* Info.plist */,
+			);
+			path = "Quick Fill Extension";
+			sourceTree = "<group>";
+		};
+		AACA283A307066140076BA37 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AACA283B307066140076BA37 /* popup.js */,
+				ABCD00000000000000000000 /* review.html */,
+				ABCD00000000000000000001 /* review.js */,
+				ABCD00000000000000000002 /* trusted.css */,
+				ABCD00000000000000000003 /* setup.html */,
+				ABCD00000000000000000004 /* setup.js */,
+				BBCB283C307066140076BA37 /* channel.js */,
+				AACA283C307066140076BA37 /* background.js */,
+				AACA283D307066140076BA37 /* popup.html */,
+				AACA283E307066140076BA37 /* options.js */,
+				AACA283F307066140076BA37 /* icons */,
+				AACA2840307066140076BA37 /* manifest.json */,
+				AACA2841307066140076BA37 /* options.html */,
+				AACA2842307066140076BA37 /* content.js */,
+				AACA2843307066140076BA37 /* shared.js */,
+				112026110000000000000001 /* diagnostics.html */,
+				112026110000000000000002 /* diagnostics.js */,
+			);
+			name = Resources;
+			path = "Quick Fill Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AACA280D307066130076BA37 /* Quick Fill */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AACA2837307066140076BA37 /* Build configuration list for PBXNativeTarget "Quick Fill" */;
+			buildPhases = (
+				AACA280A307066130076BA37 /* Sources */,
+				AACA280B307066130076BA37 /* Frameworks */,
+				AACA280C307066130076BA37 /* Resources */,
+				AACA2836307066140076BA37 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AACA282C307066140076BA37 /* PBXTargetDependency */,
+			);
+			name = "Quick Fill";
+			productName = "Quick Fill";
+			productReference = AACA280E307066130076BA37 /* Quick Fill.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AACA2828307066140076BA37 /* Quick Fill Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AACA2833307066140076BA37 /* Build configuration list for PBXNativeTarget "Quick Fill Extension" */;
+			buildPhases = (
+				AACA2825307066140076BA37 /* Sources */,
+				AACA2826307066140076BA37 /* Frameworks */,
+				AACA2827307066140076BA37 /* Resources */,
+			);
+			buildRules = (
+			);
+			name = "Quick Fill Extension";
+			productName = "Quick Fill Extension";
+			productReference = AACA2829307066140076BA37 /* Quick Fill Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AACA2806307066130076BA37 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					AACA280D307066130076BA37 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					AACA2828307066140076BA37 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = AACA2809307066130076BA37 /* Build configuration list for PBXProject "Quick Fill" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AACA2805307066130076BA37;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AACA280F307066130076BA37 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AACA280D307066130076BA37 /* Quick Fill */,
+				AACA2828307066140076BA37 /* Quick Fill Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AACA280C307066130076BA37 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				AACA2818307066130076BA37 /* Icon.png in Resources */,
+				AACA2821307066130076BA37 /* Main.storyboard in Resources */,
+				AACA281C307066130076BA37 /* Script.js in Resources */,
+				AACA2816307066130076BA37 /* Main.html in Resources */,
+				AACA2823307066140076BA37 /* Assets.xcassets in Resources */,
+				AACA281A307066130076BA37 /* Style.css in Resources */,
+			);
+		};
+		AACA2827307066140076BA37 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				AACA284B307066140076BA37 /* content.js in Resources */,
+				AACA284C307066140076BA37 /* shared.js in Resources */,
+				112026110000000000000003 /* diagnostics.html in Resources */,
+				112026110000000000000004 /* diagnostics.js in Resources */,
+				AACA284A307066140076BA37 /* options.html in Resources */,
+				ABCD10000000000000000000 /* review.html in Resources */,
+				ABCD10000000000000000001 /* review.js in Resources */,
+				ABCD10000000000000000002 /* trusted.css in Resources */,
+				ABCD10000000000000000003 /* setup.html in Resources */,
+				ABCD10000000000000000004 /* setup.js in Resources */,
+				BBCB2845307066140076BA37 /* channel.js in Resources */,
+				AACA2845307066140076BA37 /* background.js in Resources */,
+				AACA2847307066140076BA37 /* options.js in Resources */,
+				AACA2846307066140076BA37 /* popup.html in Resources */,
+				AACA2848307066140076BA37 /* icons in Resources */,
+				AACA2849307066140076BA37 /* manifest.json in Resources */,
+				AACA2844307066140076BA37 /* popup.js in Resources */,
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AACA280A307066130076BA37 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				AACA281E307066130076BA37 /* ViewController.swift in Sources */,
+				AACA2812307066130076BA37 /* AppDelegate.swift in Sources */,
+			);
+		};
+		AACA2825307066140076BA37 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				AACA282F307066140076BA37 /* SafariWebExtensionHandler.swift in Sources */,
+		ABCD99910000000000000001 /* Peer.swift in Sources */,
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AACA282C307066140076BA37 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AACA2828307066140076BA37 /* Quick Fill Extension */;
+			targetProxy = AACA282B307066140076BA37 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		AACA2814307066130076BA37 /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				AACA2815307066130076BA37 /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		AACA281F307066130076BA37 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				AACA2820307066130076BA37 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		AACA2831307066140076BA37 /* Debug configuration for PBXProject "Quick Fill" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AACA2832307066140076BA37 /* Release configuration for PBXProject "Quick Fill" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		AACA2834307066140076BA37 /* Debug configuration for PBXNativeTarget "Quick Fill Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 12;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Quick Fill Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Quick Fill Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.7.2;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				CODE_SIGN_ENTITLEMENTS = "Quick Fill Extension/$(QF_EXTENSION_ENTITLEMENTS)";
+				QF_EXTENSION_ENTITLEMENTS = Mailbox.entitlements;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ethan.quickfill.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AACA2835307066140076BA37 /* Release configuration for PBXNativeTarget "Quick Fill Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 12;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Quick Fill Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Quick Fill Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.7.2;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				CODE_SIGN_ENTITLEMENTS = "Quick Fill Extension/$(QF_EXTENSION_ENTITLEMENTS)";
+				QF_EXTENSION_ENTITLEMENTS = Mailbox.entitlements;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ethan.quickfill.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AACA2838307066140076BA37 /* Debug configuration for PBXNativeTarget "Quick Fill" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 12;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Quick Fill/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Quick Fill";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.7.2;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				CODE_SIGN_ENTITLEMENTS = "Quick Fill/App.entitlements";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ethan.quickfill;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AACA2839307066140076BA37 /* Release configuration for PBXNativeTarget "Quick Fill" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 12;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Quick Fill/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Quick Fill";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.7.2;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				CODE_SIGN_ENTITLEMENTS = "Quick Fill/App.entitlements";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ethan.quickfill;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AACA2809307066130076BA37 /* Build configuration list for PBXProject "Quick Fill" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AACA2831307066140076BA37 /* Debug configuration for PBXProject "Quick Fill" */,
+				AACA2832307066140076BA37 /* Release configuration for PBXProject "Quick Fill" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		AACA2833307066140076BA37 /* Build configuration list for PBXNativeTarget "Quick Fill Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AACA2834307066140076BA37 /* Debug configuration for PBXNativeTarget "Quick Fill Extension" */,
+				AACA2835307066140076BA37 /* Release configuration for PBXNativeTarget "Quick Fill Extension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		AACA2837307066140076BA37 /* Build configuration list for PBXNativeTarget "Quick Fill" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AACA2838307066140076BA37 /* Debug configuration for PBXNativeTarget "Quick Fill" */,
+				AACA2839307066140076BA37 /* Release configuration for PBXNativeTarget "Quick Fill" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AACA2806307066130076BA37 /* Project object */;
+	validationLevel = 1;
+}

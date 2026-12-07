@@ -1,0 +1,36 @@
+name: Report a missed code
+description: Help us reproduce a matching or form filling problem with invented data.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use only invented details. If Quick Fill disclosed a code, sent data to the wrong site or skipped approval, [report it privately](https://github.com/ethaenall/quick-fill/security/policy). Keep account names, sign-in links, screenshots, passwords and real codes out of this form.
+  - type: dropdown
+    id: setup
+    attributes:
+      label: Where did this happen?
+      options:
+        - Safari on Mac
+        - Chrome on Windows
+        - Edge on Windows
+        - Offline demo
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Browser and operating system versions
+  - type: textarea
+    id: problem
+    attributes:
+      label: What did you expect and what happened?
+      description: Tell us which source you selected, whether approval appeared and what the form did.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Synthetic example
+      description: Invent a sender and a code. Keep the wording around the code and describe the field layout.
+      placeholder: An email from admissions@example.edu says “Your temporary PIN is 054917328.” The site has one box for nine digits.
+      render: text

@@ -1,0 +1,103 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Quick Fill settings</title>
+<style>
+  .apple-mail-only .advanced-source,.standalone-mail .helper-feature {display:none} summary{cursor:pointer;font-weight:600;padding:10px 0}
+  :root { color-scheme: light dark; }
+  body { font: 14px -apple-system, system-ui, sans-serif; max-width: 640px; margin: 28px auto; padding: 0 16px; }
+  h2 { margin-top: 28px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #888; }
+  label.check { flex-direction: row; align-items: center; gap: 8px; font-size: 14px; color: inherit; margin: 8px 0; }
+  input:not([type=checkbox]), select, textarea { padding: 7px; border-radius: 7px; border: 1px solid #8886; font: inherit; }
+  button { padding: 8px 14px; border-radius: 8px; border: 0; background: #0a84ff; color: #fff; font: inherit; cursor: pointer; margin-top: 16px; }
+  #codeProtection { padding: 12px; border-radius: 8px; background: #8882; line-height: 1.5; }
+  .protection-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .protection-actions button { margin-top: 0; }
+  .full { grid-column: 1 / -1; }
+  #msg { margin-left: 10px; color: #30d158; }
+  .gmail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gmail-actions button { margin-top: 4px; }
+  button.secondary { background: #8882; color: inherit; }
+  button:disabled { opacity: .5; cursor: default; }
+  [hidden] { display: none !important; }
+  p.note { color: #888; font-size: 12px; }
+</style>
+<h1>Quick Fill</h1>
+
+<p><a href="setup.html">Setup &amp; connection check</a> <span class="helper-feature">· <a href="diagnostics.html">Performance &amp; logs</a></span></p>
+<section><h2>Codes from Apple Mail</h2>
+<p>Already get your verification emails in Mail? Quick Fill can use that inbox, including Gmail accounts added to Mail.</p>
+<button id="appleMailChoice" disabled>Use Apple Mail</button><p id="appleMailState" role="status">Checking this Mac…</p></section>
+<details class="advanced-source"><summary>Advanced helper connection</summary>
+<p>Run <code>npm run setup</code> once. Choose your private helper file here. In the file picker press Shift-Command-G and enter <code>~/.safari-autofill/config.json</code>. Only choose this file inside Quick Fill settings.</p>
+<button id="connectHelper">Connect helper</button>
+<input id="helperFile" type="file" accept=".json,application/json" hidden>
+<p id="pairStatus" role="status"></p></details>
+
+<h2>Verification codes</h2>
+<p id="codeProtection" role="status">Checking Mac authentication…</p>
+<div class="protection-actions">
+<button id="testUnlock" class="secondary" disabled>Test Mac authentication</button>
+</div>
+<p id="riskStatus" role="status"></p>
+<label class="check"><input type="checkbox" id="autoOtp"> Automatically check for codes and offer to unlock strong matches</label>
+<div class="grid">
+  <label class="full">Trusted sites for automatic code prompts (optional)
+    <textarea id="trustedPromptSites" rows="3" maxlength="4096" placeholder="portal.example.com @ example.com" spellcheck="false"></textarea>
+    Enter one <code>site.hostname @ sender.domain</code> pair per line. Quick Fill still requires Touch ID or your Mac password before filling.
+  </label>
+</div>
+<h2>Form behavior</h2>
+<label class="check helper-feature"><input type="checkbox" id="useLocalModel"> Use the configured local model for unfamiliar fields.</label>
+<label class="check"><input type="checkbox" id="passwordButton"> Offer a "Strong password" button on sign-up forms (click only; never stored by this extension)</label>
+<label class="check"><input type="checkbox" id="plusAddress"> Use <code>you+site@…</code> email addresses (fewer spam trails; some sites reject "+")</label>
+<div class="grid">
+  <label>Sign-up forms
+    <select id="profileMode"><option value="chip">Review before filling</option><option value="auto">Fill automatically</option><option value="off">Off</option></select>
+  </label>
+  <label class="full">Sites allowed to fill my profile automatically
+    <textarea id="profileOrigins" rows="3" maxlength="4096" placeholder="https://accounts.example.com" spellcheck="false"></textarea>
+    Enter one exact HTTPS origin per line. Other sites ask for review. Delete a line and save to revoke access.
+  </label>
+</div>
+<label class="check"><input type="checkbox" id="autoSensitive"> In automatic mode, include other saved details such as username, phone, address and birthday. By default, only name and email fill.</label>
+
+<details class="advanced-source"><summary>Direct Gmail connection</summary>
+<p>Selected account: <strong id="gmailAccount">Checking…</strong></p>
+<p id="gmailStatus" role="status" aria-live="polite">Checking connection…</p>
+<div id="gmailDirect">
+  <p class="note">Google grants read access to the entire mailbox. Quick Fill searches recent messages for codes. Check the destination before unlocking a code.</p>
+  <p class="note" id="gmailSetupNote">First create a Desktop app OAuth client in Google Cloud with the Gmail API enabled. Download its JSON file, then choose it here. Quick Fill Mailbox saves the Gmail connection in its private macOS Keychain group.</p>
+  <input id="gmailClientFile" type="file" accept="application/json,.json" hidden>
+  <div class="gmail-actions">
+    <button class="secondary" id="gmailChooseClient">Choose OAuth client JSON</button>
+    <button id="gmailConnect" disabled>Connect Gmail</button>
+    <button class="secondary" id="gmailCheck" disabled>Check Gmail now</button>
+  </div>
+</div>
+
+<button class="secondary" id="gmailDisconnect" hidden>Disconnect direct Gmail</button>
+
+</details>
+<h2>Your info</h2>
+<p class="note">Stored only in this browser's extension storage. Passwords are never stored by this extension. The Strong password button fills a fresh one into the form, and Safari offers to save it to Passwords when you submit.</p>
+<div class="grid" id="profile">
+  <label>First name <input data-k="firstName"></label>
+  <label>Last name <input data-k="lastName"></label>
+  <label>Email <input data-k="email" type="email"></label>
+  <label>Username <input data-k="username"></label>
+  <label>Phone <input data-k="phone" type="tel"></label>
+  <label>Birthday <input data-k="dob" type="date"></label>
+  <label class="full">Street <input data-k="street"></label>
+  <label class="full">Address line 2 <input data-k="address2"></label>
+  <label>City <input data-k="city"></label>
+  <label>State / province <input data-k="state"></label>
+  <label>ZIP / postal code <input data-k="zip"></label>
+  <label>Country <input data-k="country" placeholder="United States"></label>
+  <label class="full">Company <input data-k="company"></label>
+</div>
+<button id="save">Save</button><span id="msg"></span>
+<p class="note">Quick Fill is open-source software provided “as is” under GNU AGPL-3.0, without warranty. Always check the website hostname before approving a fill.</p>
+<script src="setup.js"></script>
+<script src="options.js"></script>

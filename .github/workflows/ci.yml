@@ -1,0 +1,94 @@
+name: Quality checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: quick-fill-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24, 26]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test
+  mail-text:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: native/mail-text
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install 1.98.1 --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+      - run: rustup override set 1.98.1
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --target wasm32-unknown-unknown -- -D warnings
+      - run: cargo test --locked
+      - run: sh ../../scripts/build-mail-text.sh
+      - run: git diff --exit-code -- ../../helper/lib/mail-text.wasm
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node test/offline-demo.mjs
+      - run: npm run test:browser
+      - run: npm run test:extension
+      - run: npm run test:windows
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+      - run: rustup toolchain install 1.98.1 --profile minimal --component rustfmt,clippy
+      - run: rustup override set 1.98.1
+      - run: cargo fmt --manifest-path native/windows/Cargo.toml --check
+      - run: cargo clippy --manifest-path native/windows/Cargo.toml --locked --all-targets -- -D warnings
+      - run: cargo test --manifest-path native/windows/Cargo.toml --locked
+      - name: Read a synthetic inbox through the Windows COM adapter
+        run: powershell.exe -NoProfile -MTA -File test/windows-outlook-com.ps1
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install chromium
+      - run: npm run build:windows
+      - run: node test/windows-host.mjs
+      - run: npm run test:windows
+      - name: Build and exercise the per-user installer with synthetic registrations
+        shell: pwsh
+        run: |
+          $nsis = Join-Path ${env:ProgramFiles(x86)} 'NSIS/makensis.exe'
+          if (!(Test-Path $nsis)) { choco install nsis --version=3.11 -y --no-progress }
+          node test/windows-installer.mjs
+  safari-build:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: rustup toolchain install 1.98.1 --profile minimal
+      - run: rustup override set 1.98.1
+      - run: npm run test:mac
+      - run: npm run build -- --unsigned
+      - run: npm run build:mac-app -- --unsigned

@@ -1,0 +1,4 @@
+contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/ethaenall/quick-fill/security/policy
+    about: Use this for wrong-site fills, exposed data or skipped approval. Keep security details out of issues.

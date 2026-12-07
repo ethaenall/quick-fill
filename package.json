@@ -1,0 +1,63 @@
+{
+  "name": "quick-fill",
+  "version": "0.7.2",
+  "description": "Verification-code and form autofill for Safari on macOS and Chrome/Edge on Windows, gated by Touch ID and Windows Hello",
+  "license": "AGPL-3.0-only",
+  "author": "Ethan Birchenall",
+  "homepage": "https://github.com/ethaenall/quick-fill",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ethaenall/quick-fill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ethaenall/quick-fill/issues"
+  },
+  "keywords": [
+    "otp",
+    "2fa",
+    "autofill",
+    "safari-extension",
+    "chrome-extension",
+    "edge-extension",
+    "touch-id",
+    "windows-hello",
+    "privacy",
+    "security"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "helper": "node --no-warnings helper/server.mjs",
+    "bench:memory": "node --no-warnings test/memory/bench.mjs",
+    "bench:safari-idle": "node test/memory/safari-idle.mjs",
+    "bench:safari-wake": "node --no-warnings test/memory/safari-wake.mjs",
+    "bench:safari-mail": "QF_BENCH_DELIVERY=1 node --no-warnings test/memory/safari-wake.mjs",
+    "bench:mail-fetch": "node --no-warnings test/bench-fetch.mjs",
+    "bench": "node --no-warnings test/bench.mjs",
+    "build:mail-text": "sh scripts/build-mail-text.sh",
+    "check": "node scripts/check.mjs",
+    "test": "node --no-warnings --test test/*.test.mjs",
+    "test:browser": "node test/browser-reliability.mjs",
+    "test:mac:xpc": "zsh test/mac/xpc.sh",
+    "test:mac": "zsh test/mac/run.sh && zsh test/mac/gmail.sh",
+    "test:mac:keychain": "zsh test/mac/gmail-keychain.sh",
+    "test:safari": "node --no-warnings test/safari-native.mjs",
+    "test:extension": "node test/extension-security.mjs",
+    "build:windows": "node scripts/build-windows.mjs",
+    "build:demo": "node scripts/build-demo.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "test:windows": "node test/windows-extension.mjs",
+    "setup": "node scripts/setup.mjs",
+    "pair": "node scripts/setup.mjs --pair",
+    "doctor": "node scripts/setup.mjs --doctor",
+    "build": "zsh scripts/build.sh",
+    "build:mac-app": "zsh scripts/build-mac-app.sh",
+    "uninstall": "node scripts/setup.mjs --uninstall"
+  },
+  "devDependencies": {
+    "playwright": "1.65.0"
+  }
+}

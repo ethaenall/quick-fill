@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Quick Fill · Offline demo</title>
+<style>
+  :root { color-scheme:light; font:16px/1.5 system-ui,sans-serif; color:#132952; background:#f3f6fb; }
+  * { box-sizing:border-box }
+  body { margin:0; padding:clamp(24px,6vh,72px) 16px }
+  main { max-width:825px; margin:auto }
+  header,nav,.site { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+  header b { font-size:20px; letter-spacing:-.04em }
+  header span { margin-inline-start:auto; font-size:14px; color:#435879 }
+  h1 { margin:44px 0 6px; letter-spacing:-.045em; font-size:clamp(33px,5vw,48px); line-height:1.09 }
+  p { margin:0; color:#42597c; max-width:65ch }
+  nav { margin:24px 0 16px; gap:8px }
+  button { font:inherit; font-weight:600; cursor:pointer; color:inherit; background:none; border:none; border-radius:12px }
+  nav button { font-size:15px; padding:10px 15px; box-shadow:inset 0 0 0 1px #a8b5cb }
+  nav button[aria-pressed=true] { color:white; background:#133573; box-shadow:none }
+  button:focus-visible,summary:focus-visible { outline:3px solid #104adc; outline-offset:4px }
+  [hidden] { display:none !important }
+  #stage {
+    --sky:#dceaff;
+    display:grid; grid-template-columns:62% 38%; position:relative; isolation:isolate;
+    background:var(--sky); padding:32px; border-radius:24px; overflow:hidden;
+    box-shadow:inset 0 0 0 1px #bdd1ef;
+  }
+  #stage::before {
+    content:''; position:absolute; z-index:-1; inset:32px; border-radius:20px;
+    box-shadow:0 12px 24px -8px #204c952e,0 3px 5px #204c9512;
+  }
+  form { display:flex; flex-direction:column; justify-content:center; padding:32px 8%; border-radius:18px 0 0 18px; background:white; min-width:0 }
+  .site { font-size:21px; letter-spacing:-.02em; color:#4c6182; gap:7px }
+  h2 { font-size:clamp(26px,5vw,39px); letter-spacing:-.045em; font-weight:670; line-height:1.12; margin:12px 0 27px }
+  #boxes { display:flex; gap:2.1% }
+  #boxes input { flex:1; width:0; padding:0; height:76px; border:2px solid #b7c6e0; border-radius:13px; text-align:center; font:600 37px system-ui;
+    font-variant-numeric:tabular-nums; background:#f6f9ff; color:#1549af }
+  #boxes input:only-child { letter-spacing:.08em }
+  [data-step=done] #boxes input { background:#eff5ff; border-color:#7399e1 }
+  aside { min-width:0; height:265px; display:flex; flex-direction:column; justify-content:center; align-items:center; position:relative;
+    border-radius:0 18px 18px 0; background:#f6f9ff; border-left:2px dashed #b4c6df; color:#1554c8 }
+  aside::before,aside::after { content:''; position:absolute; width:24px; height:24px; background:var(--sky); left:-13px; border-radius:50%; top:-12px }
+  aside::after { top:auto; bottom:-12px; background:#d3e3fb }
+  #seal { width:90px; height:90px; margin-bottom:9px; display:grid; place-items:center }
+  #seal svg { width:100%; display:none; fill:none; stroke:currentColor; stroke-width:2.7; stroke-linecap:round; stroke-linejoin:round }
+  [data-step=ready] #print, [data-step=unlock] #print, [data-step=wait] #letter, [data-step=done] #approved, [data-step=locked] #lock { display:block }
+  [data-step=done] aside { color:#086c57; background:#f2fbf8 }
+  [data-step=locked] aside { color:#465570 }
+  #verdict, #go { letter-spacing:-.035em; font-weight:650; font-size:25px; line-height:1.25; text-align:center; padding:10px 18px }
+  #go { background:#1252cc; color:white; box-shadow:inset 0 -3px #092b791f }
+  #secondary { margin-top:5px; min-height:44px; font-size:17px; color:#41587d }
+  #message { margin-top:20px; font-weight:600; min-height:1.5em }
+  details { margin-top:12px; color:#405372 }
+  summary { cursor:pointer; width:fit-content }
+  blockquote { margin:12px 0; padding-left:16px; border-left:3px solid #92b4e6 }
+  .tester { margin-top:12px; padding:16px; border-radius:16px; background:white; box-shadow:inset 0 0 0 1px #c7d5ea; display:grid; gap:10px }
+  .tester-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)); gap:10px }
+  .tester label { display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:600; color:#314668; min-width:0 }
+  .tester input, .tester textarea { width:100%; min-width:0; padding:8px 10px; border:1px solid #b7c6e0; border-radius:10px; font:400 14px/1.4 system-ui,sans-serif; color:#132952; background:#f9fbff }
+  .tester input:focus-visible, .tester textarea:focus-visible { outline:3px solid #104adc; outline-offset:2px }
+  #customResult { margin:2px 0 0; padding:10px 12px; border-radius:10px; background:#f1f6ff; color:#133573; font-size:14px; font-weight:600; overflow-wrap:anywhere }
+  #customResult[data-verdict=none] { background:#f3f5f8; color:#465570 }
+  #customResult[data-verdict=prompt] { background:#e8f8f2; color:#086c57 }
+  @media(hover:hover) { button:hover { background:#e4ebfb } #go:hover { background:#0d3c9e } }
+  @media(prefers-reduced-motion:no-preference) {
+    button { transition:transform .16s ease,background .16s ease }
+    button:active { transform:scale(.96) }
+    [data-step=wait] #letter { animation:fly .42s ease-out }
+    [data-step=ready] #print, [data-step=done] #approved, [data-step=locked] #lock { animation:stamp .32s ease-out }
+    [data-step=unlock] #print { animation:pulse .5s ease-out }
+    [data-step=done] #boxes input { animation:pop .32s ease-out backwards; animation-delay:calc(var(--i) * 32ms) }
+    @keyframes fly { from { opacity:0; transform:translate(-26px,14px) rotate(-6deg) } }
+    @keyframes stamp { from { opacity:0; transform:scale(.72) } 65% { transform:scale(1.05) } }
+    @keyframes pulse { 45% { color:#188887; transform:scale(.86) } }
+    @keyframes pop { from { color:transparent; border-color:#b7c6e0 } 50% { transform:translateY(-4px) } }
+  }
+  @media(max-width:700px) {
+    h1 { margin-top:24px }
+    #stage { grid-template-columns:100%; padding:16px }
+    #stage::before { inset:16px }
+    form { border-radius:16px 16px 0 0; padding:24px 6% }
+    aside { height:190px; border-radius:0 0 16px 16px; border:0; border-top:2px dashed #b4c6df }
+    aside::after { left:auto; right:-12px; top:-12px; bottom:auto; background:var(--sky) }
+    .site { font-size:16px }
+    h2 { margin:8px 0 16px }
+    #boxes input { height:52px; font-size:25px; border-radius:9px }
+    #seal { width:60px; height:60px; margin-bottom:4px }
+    #verdict,#go { font-size:21px }
+    nav { display:grid; grid-template-columns:1fr 1fr; margin-top:16px }
+    nav button { font-size:14px; padding:10px 4px }
+  }
+</style>
+</head>
+<body><main>
+<header><img alt="" width="32" height="32" src="data:image/png;base64,ICON_DATA"><b>Quick Fill</b><span>Offline demo</span></header>
+<h1>Try a sign-in code.</h1>
+<p>Choose a sample email. The approval is simulated, and the fields use Quick Fill’s real code. Nothing leaves this page.</p>
+<nav aria-label="Sample emails">
+  <button aria-pressed="true">Six digits</button><button>Mixed case</button><button>Temporary PIN</button><button>Applicant ID</button>
+</nav>
+<div id="stage" data-step="wait">
+  <form autocomplete="off">
+    <div class="site">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+        <rect x="3.5" y="8" width="13" height="10" rx="2.5"/><path d="M6 8V6a4 4 0 0 1 8 0V8"/>
+      </svg>
+      apply.example.edu
+    </div>
+    <h2>Verification code</h2>
+    <div id="boxes" inert></div>
+  </form>
+  <aside aria-label="Simulated approval">
+    <div id="seal" aria-hidden="true">
+      <svg id="letter" viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="36" rx="6"/>
+        <path d="M9 18 29 33Q32 35 35 33L55 18M9 47l14-12m32 12L41 35"/>
+        <circle cx="54" cy="15" r="7" fill="currentColor" stroke="#f6f9ff"/></svg>
+      <svg id="print" viewBox="0 0 64 64"><path d="M14 11C23 2 39 2 49 10M6 35C5 20 16 10 32 10C47 10 57 20 57 32M58 37l1 4M12 39C13 34 11 29 15 24M19 20C31 10 51 17 51 33C51 39 53 44 55 47M17 47C21 39 16 33 21 26C27 18 42 21 44 30M45 35C45 42 48 48 51 52M21 53C24 49 25 43 25 39M25 34C25 24 38 24 38 34C38 46 44 54 46 56M32 33C32 39 33 43 34 47M36 52L40 59M26 57L30 50M32 60l1-3"/></svg>
+      <svg id="approved" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#dcf5ed"/><path d="m19 33 9 9 17-20" stroke-width="4"/></svg>
+      <svg id="lock" viewBox="0 0 64 64"><rect x="13" y="28" width="38" height="28" rx="7"/><path d="M20 28V19a12 12 0 0 1 24 0v9M32 40v5"/></svg>
+    </div>
+    <span id="verdict" aria-live="polite">New email</span>
+    <button id="go" hidden>Approve fill</button>
+    <button id="secondary" hidden>Cancel</button>
+  </aside>
+</div>
+<p id="message" role="status"></p>
+<details><summary>Read the sample email</summary><blockquote><b>admissions@example.edu</b><p id="email"></p></blockquote></details>
+<details id="playground"><summary>Test your own synthetic message</summary>
+<div class="tester">
+  <div class="tester-row">
+    <label>Sign-in site hostname<input id="customHost" value="login.example.com" spellcheck="false"></label>
+    <label>Sender address<input id="customSender" value="security@example.com" spellcheck="false"></label>
+    <label>Trusted sender domain (optional)<input id="customTrusted" value="example.com" placeholder="e.g. example.com" spellcheck="false"></label>
+  </div>
+  <label>Synthetic message text (never paste real codes)<textarea id="customText" rows="3">Your verification code is 1234-5678.</textarea></label>
+  <p id="customResult" role="status"></p>
+</div>
+</details>
+<details><summary>License and source</summary>
+<p>Copyright © 2026 Ethan Birchenall. Quick Fill is licensed under GNU AGPL version 3 only and provided “AS IS”, without warranty of any kind. To the maximum extent permitted by applicable law, the author and contributors are not liable for any damages or losses arising from its use (AGPLv3 Sections 15–16). The demo code is in this HTML file. The project source is at github.com/ethaenall/quick-fill.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">LICENSE_TEXT</pre></details>
+<noscript>Enable JavaScript in your browser to run the offline demo.</noscript>
+</main>
+<script type="module">DEMO_SCRIPT</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Fill settings</title>
+<link rel="stylesheet" href="trusted.css">
+<style>
+body { padding:clamp(12px,4vw,44px); font:16px/1.5 "Segoe UI",system-ui,sans-serif }
+main { max-width:660px; padding:clamp(20px,5vw,40px) }
+header,.row { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+header strong { font-size:18px }
+header span { margin-inline-start:auto }
+h1 { margin:28px 0 8px; font-size:30px }
+h2 { font-size:18px; margin:0 }
+p { margin:8px 0 14px; overflow-wrap:anywhere }
+section,details { padding-block:20px; border-top:1px solid #8491ab55 }
+.muted { font-size:14px }
+label,summary { display:block; font-weight:600; cursor:pointer }
+summary { display:list-item }
+label { font-size:14px; margin:12px 0 }
+input:not([type=checkbox]),select,textarea { display:block; width:100%; min-width:0; margin-top:4px; padding:10px; font:400 15px "Segoe UI",system-ui,sans-serif; border:1px solid #8491ab; border-radius:8px }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); column-gap:16px }
+.grid label { min-width:0 }
+input[type=checkbox] { margin:0 8px 0 0; width:16px; height:16px; vertical-align:text-bottom }
+:focus-visible { outline:3px solid light-dark(#215fc7,#8dbcff); outline-offset:3px }
+button { font-size:15px; min-height:42px; max-width:100% }
+.ok { color:light-dark(#166045,#82dbb1) }
+.problem { color:light-dark(#93350d,#ffc594) }
+@media (hover:hover) { button:enabled:hover { filter:brightness(.91) } }
+@media (max-width:420px) { .row button { width:100% } }
+</style>
+<main>
+<header><img src="icons/icon-48.png" alt="" width="34" height="34"><strong>Quick Fill</strong><span class="muted">Windows</span></header>
+<h1>Email verification codes</h1>
+<p>When a code matches the site, Windows Hello opens automatically. Check the site name before you approve.</p>
+<section>
+  <h2>Your inbox</h2>
+  <p id="state" role="status">Checking the companion…</p>
+  <div id="setup" hidden>
+    <div class="row">
+      <button id="classic" hidden disabled>Use Gmail from Outlook</button>
+      <button class="secondary" id="gmail" disabled>Connect Gmail</button>
+      <button class="secondary" id="outlook" disabled>Connect Outlook</button>
+    </div>
+    <p class="muted" id="classicHelp" hidden>Checks the Gmail Inbox already syncing in classic Outlook for Windows. Keep Outlook open while you use Quick Fill.</p>
+    <div id="choose" hidden>
+      <label>Gmail inbox<select id="mailbox"></select></label>
+      <div class="row"><button id="confirmMailbox">Use this inbox</button><button class="secondary" id="cancelMailbox">Cancel</button></div>
+    </div>
+    <p class="muted" id="directHelp" hidden>You’ll choose an account with Google or Microsoft. Read-only permission covers your mailbox. Quick Fill checks recent mail when you need a code.</p>
+    <p class="muted">Closing the last browser window ends the connection. You can also choose End session here.</p>
+  </div>
+  <div id="remove" hidden>
+    <button class="secondary" id="disconnect">End session</button>
+    <p class="muted">Disconnect this inbox from Quick Fill for this browser session.</p>
+  </div>
+  <button class="secondary" id="retry" hidden>Check again</button>
+</section>
+<section>
+  <h2>Windows Hello</h2>
+  <p id="helloStatus" role="status">Checking this PC…</p>
+  <button class="secondary" id="test" disabled>Test Windows Hello</button>
+</section>
+<details><summary>Form preferences &amp; profile</summary>
+  <label><input type="checkbox" id="autoOtp">Check for codes automatically</label>
+  <label class="full">Trusted sites for automatic code prompts (optional)
+    <textarea id="trustedPromptSites" rows="3" maxlength="4096" placeholder="portal.example.com @ example.com" spellcheck="false"></textarea>
+    Enter one <code>site.hostname @ sender.domain</code> pair per line. Windows Hello is still required for every code.
+  </label>
+  <label><input type="checkbox" id="passwordButton">Offer a strong password</label>
+  <label>Profile fills<select id="profileMode"><option value="chip">Review before filling</option><option value="auto">Fill name and email automatically</option><option value="off">Off</option></select></label>
+  <label class="full">Sites allowed to fill my profile automatically
+    <textarea id="profileOrigins" rows="3" maxlength="4096" placeholder="https://accounts.example.com" spellcheck="false"></textarea>
+    Enter one exact HTTPS origin per line. Other sites ask for review. Delete a line and save to revoke access.
+  </label>
+  <p class="muted">Profile details stay in this browser until you fill them on a site.</p>
+  <div class="grid" id="profile"></div>
+  <div class="row"><button id="save">Save preferences</button><span id="saved" role="status"></span></div>
+</details>
+<p class="muted">Quick Fill is open-source software provided “as is” under GNU AGPL-3.0, without warranty. Always check the website hostname before approving a fill.</p>
+</main>
+<script src="options.js"></script>
+</html>

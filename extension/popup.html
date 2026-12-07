@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  .mailbox-available #appleMailPanel[hidden]{display:block!important;margin:0 0 12px}
+  .apple-mail-only :is(.gmail,#checkGmail,#connectGmail,#diagnostics,#hint),.mailbox-available #statusRow{display:none}
+
+  :root { color-scheme: light dark; }
+  body { font: 13px -apple-system, system-ui, sans-serif; width: 240px; margin: 12px; }
+  .row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #999; }
+  .dot.ok { background: #30d158; } .dot.bad { background: #ff453a; }
+  button { width: 100%; margin-bottom: 6px; padding: 7px; border-radius: 8px; border: 1px solid #8884; background: #8881; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  details { margin: 2px 0 10px; }
+  summary { cursor: pointer; }
+  details p { margin: 8px 0; overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+  button.primary { background: #0a84ff; color: #fff; border-color: transparent; }
+  label { display: flex; gap: 6px; align-items: center; margin: 8px 0; }
+  small { color: #888; }
+  .gmail { margin-bottom: 12px; overflow-wrap: anywhere; }
+  .saved { margin: 0 0 12px; padding: 10px; border-radius: 10px; background: #8881; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .saved header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+  .saved header b { font-size: 16px; }
+  .saved dl:not([hidden]) { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin: 9px 0; }
+  .saved dl > div + div { border-inline-start: 1px solid #8884; }
+  .saved dd { margin: 3px 0 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+  .saved details { margin: 6px 0 0; line-height: 1.45; }
+  .saved dt, .saved details { color: #555560; }
+  .saved p { margin: 6px 0 0; }
+  @media (prefers-color-scheme: dark) { .saved dt, .saved details { color: #c0c0ca; } }
+</style>
+<div class="row" id="statusRow"><span class="dot" id="dot"></span><span id="status">Checking helper…</span></div>
+<section id="appleMailPanel" hidden><button id="appleMailChoice" disabled>Use Apple Mail</button>
+<small id="appleMailState" role="status"></small></section>
+<div class="gmail"><small id="gmailStatus">Checking inbox setup…</small></div>
+<section class="saved" aria-label="Estimated time saved">
+  <header>Estimated time saved <b id="saved">…</b></header>
+  <dl id="rates" aria-label="At your average pace" hidden>
+    <div><dt>Per day</dt><dd id="perDay"></dd></div>
+    <div><dt>Per month</dt><dd id="perMonth"></dd></div>
+    <div><dt>Per year</dt><dd id="perYear"></dd></div>
+  </dl>
+  <details>
+    <summary id="basis">How it’s estimated</summary>
+    <p id="savedDetail"></p>
+    <p>Compared with manual entry, we assume 20s per code, 4s per field and 15s per generated password.</p>
+    <p>Projections include idle days and use 365 days per year and 12 equal months.</p>
+    <p>Browser autofill or time spent unlocking can reduce savings. Fills don’t confirm sign-ins. Older versions may have missed fills.</p>
+  </details>
+</section>
+<button class="primary" id="fill">Fill this page</button>
+<button id="code">Get verification code</button>
+<details id="manualCode">
+  <summary>Use a code manually</summary>
+  <p id="manualStatus" role="status">Find a recent code, then unlock it in Quick Fill to copy.</p>
+  <button id="manualFind">Find a matching code</button>
+</details>
+<button id="checkGmail">Check Gmail now</button>
+<button id="connectGmail" hidden>Connect Gmail</button>
+<label><input type="checkbox" id="off"> Disable on <b id="host">this site</b></label>
+<button id="settings">Settings & profile</button>
+<button id="diagnostics">Performance & logs</button>
+<small id="hint"></small>
+<script src="setup.js"></script>
+<script src="popup.js"></script>

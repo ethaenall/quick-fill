@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an improvement, new verification-code source, browser target, or matcher capability.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the sign-in flow, mail/SMS source, or workflow gap.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should this work while preserving Quick Fill's explicit-approval and least-privilege security model?
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Privacy and security considerations (optional)
+      description: Any new permissions, OS APIs, network requests, or trust-boundary changes this would require.

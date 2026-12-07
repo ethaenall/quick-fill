@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Stay on the sign-in page. Quick Fill finds verification codes locally from email or texts and fills them only after Touch ID or Windows Hello approval.">
+<meta property="og:title" content="Quick Fill — Stay on the sign-in page.">
+<meta property="og:description" content="Local verification-code and form autofill for macOS Safari and Windows Chrome/Edge, gated by Touch ID and Windows Hello.">
+<meta property="og:image" content="media/social.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="media/icon-96.png">
+<title>Quick Fill — Stay on the sign-in page.</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f6fb;
+    --surface: #ffffff;
+    --surface-tint: #f6f9ff;
+    --sky: #dceaff;
+    --ink: #132952;
+    --muted: #42597c;
+    --subtle: #5c7294;
+    --brand: #1554c8;
+    --brand-deep: #133573;
+    --brand-hover: #0d3c9e;
+    --ok: #086c57;
+    --ok-bg: #e8f8f2;
+    --border: #c9d7ec;
+    --border-strong: #a8b9d4;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --shadow-card: 0 1px 2px rgba(19, 41, 82, .05), 0 10px 28px -12px rgba(21, 73, 175, .14);
+    --shadow-stage: 0 12px 26px -8px rgba(32, 76, 149, .18), 0 3px 6px rgba(32, 76, 149, .07);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    scroll-behavior: smooth;
+    scroll-padding-block-start: 76px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  a { color: var(--brand); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid #104adc;
+    outline-offset: 3px;
+  }
+  [hidden] { display: none !important; }
+
+  /* Sticky chrome */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(243, 246, 251, .86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(19, 41, 82, .08);
+  }
+  .topbar-inner {
+    max-width: 980px; margin: auto; padding: 12px 20px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink); font-weight: 700; font-size: 18px; letter-spacing: -.03em;
+  }
+  .brand img { border-radius: 8px; display: block; }
+  .top-links {
+    margin-inline-start: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .top-links a {
+    text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600;
+    padding: 7px 11px; border-radius: 9px;
+  }
+  .top-links a.gh {
+    color: var(--ink); background: var(--surface); border: 1px solid var(--border);
+    padding-inline: 13px;
+  }
+  @media (hover: hover) {
+    .top-links a:hover { color: var(--ink); background: rgba(21, 84, 200, .07); }
+    .top-links a.gh:hover { border-color: var(--border-strong); background: var(--surface); }
+  }
+
+  main { max-width: 980px; margin: auto; padding: clamp(20px, 4vw, 40px) 20px 80px; }
+
+  /* Hero */
+  .hero { display: grid; gap: 24px; margin-bottom: 56px; }
+  .banner {
+    width: 100%; height: auto; display: block; border-radius: var(--radius-lg);
+    outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
+    box-shadow: var(--shadow-card);
+  }
+  .hero-copy { display: grid; gap: 14px; max-width: 68ch; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+    font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--brand); background: var(--sky); padding: 5px 11px; border-radius: 999px;
+  }
+  h1 {
+    margin: 0; font-size: clamp(34px, 5.4vw, 54px); line-height: 1.06;
+    letter-spacing: -.045em; font-weight: 750;
+  }
+  .lead { margin: 0; font-size: clamp(17px, 2.2vw, 20px); line-height: 1.5; color: var(--muted); }
+  .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-weight: 650; font-size: 15px; line-height: 1.2;
+    padding: 12px 18px; border-radius: 12px; text-decoration: none; cursor: pointer;
+    border: 1px solid transparent; -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary {
+    background: var(--brand); color: #fff;
+    box-shadow: inset 0 -2px rgba(9, 43, 121, .22), 0 4px 14px -4px rgba(21, 84, 200, .42);
+  }
+  .btn-secondary {
+    background: var(--surface); color: var(--ink); border-color: var(--border);
+  }
+  @media (hover: hover) {
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-secondary:hover { border-color: var(--border-strong); background: var(--surface-tint); }
+  }
+
+  /* Sections */
+  section { margin-top: 68px; }
+  .sec-head { display: grid; gap: 8px; margin-bottom: 22px; max-width: 66ch; }
+  .sec-head h2 {
+    margin: 0; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.12;
+    letter-spacing: -.035em; font-weight: 720;
+  }
+  .sec-head p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  /* Interactive Demo Stage (real shared.js + otp.mjs) */
+  .demo-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .demo-nav button {
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    padding: 9px 14px; border-radius: 11px; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--border);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .demo-nav button[aria-pressed=true] {
+    color: #fff; background: var(--brand-deep); border-color: var(--brand-deep);
+  }
+  @media (hover: hover) {
+    .demo-nav button:hover { background: #e8effd; border-color: var(--border-strong); }
+    .demo-nav button[aria-pressed=true]:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+  }
+  #stage {
+    display: grid; grid-template-columns: minmax(0, 62%) minmax(0, 38%);
+    position: relative; isolation: isolate;
+    background: var(--sky); padding: 28px; border-radius: var(--radius-lg); overflow: hidden;
+    border: 1px solid #bdd1ef;
+  }
+  #stage::before {
+    content: ''; position: absolute; z-index: -1; inset: 28px; border-radius: 18px;
+    box-shadow: var(--shadow-stage);
+  }
+  #stage form {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 30px 7%; border-radius: 18px 0 0 18px; background: var(--surface); min-width: 0;
+  }
+  .site-host {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 19px; letter-spacing: -.02em; color: var(--muted);
+  }
+  #stage h3 {
+    font-size: clamp(24px, 4vw, 36px); letter-spacing: -.04em; font-weight: 680;
+    line-height: 1.12; margin: 10px 0 24px;
+  }
+  #boxes { display: flex; gap: 2.2%; }
+  #boxes input {
+    flex: 1; width: 0; min-width: 0; padding: 0; height: 72px;
+    border: 2px solid #b7c6e0; border-radius: 12px; text-align: center;
+    font: 650 34px system-ui, sans-serif; font-variant-numeric: tabular-nums;
+    background: var(--surface-tint); color: #1549af;
+  }
+  #boxes input:only-child { letter-spacing: .08em; }
+  [data-step=done] #boxes input { background: #eff5ff; border-color: #7399e1; }
+  #stage aside {
+    min-width: 0; min-height: 256px; padding: 20px 16px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    position: relative; border-radius: 0 18px 18px 0;
+    background: var(--surface-tint); border-inline-start: 2px dashed #b4c6df; color: var(--brand);
+  }
+  #stage aside::before, #stage aside::after {
+    content: ''; position: absolute; width: 24px; height: 24px;
+    background: var(--sky); left: -13px; border-radius: 50%; top: -12px;
+  }
+  #stage aside::after { top: auto; bottom: -12px; background: #d3e3fb; }
+  #seal { width: 82px; height: 82px; margin-bottom: 10px; display: grid; place-items: center; }
+  #seal svg {
+    width: 100%; display: none; fill: none; stroke: currentColor;
+    stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  }
+  [data-step=ready] #print, [data-step=unlock] #print, [data-step=wait] #letter,
+  [data-step=done] #approved, [data-step=locked] #lock { display: block; }
+  [data-step=done] aside { color: var(--ok); background: #f2fbf8; }
+  [data-step=locked] aside { color: #465570; }
+  #verdict, #go {
+    letter-spacing: -.03em; font-weight: 660; font-size: 22px; line-height: 1.25;
+    text-align: center; padding: 10px 18px; border-radius: 12px; border: 0;
+  }
+  #go {
+    background: var(--brand); color: #fff; cursor: pointer;
+    box-shadow: inset 0 -3px rgba(9, 43, 121, .18);
+  }
+  #secondary {
+    margin-top: 6px; min-height: 40px; padding: 6px 14px; font: inherit;
+    font-size: 16px; font-weight: 600; color: var(--muted);
+    background: none; border: 0; border-radius: 10px; cursor: pointer;
+  }
+  @media (hover: hover) {
+    #go:hover { background: var(--brand-hover); }
+    #secondary:hover { background: rgba(19, 41, 82, .06); }
+  }
+  #message { margin: 16px 0 0; font-weight: 600; min-height: 1.5em; color: var(--ink); }
+  .demo-details { margin-top: 12px; display: grid; gap: 10px; }
+  details {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 12px 16px;
+  }
+  summary {
+    cursor: pointer; font-weight: 650; color: var(--ink); font-size: 15px;
+    list-style-position: outside; margin-inline-start: 16px;
+  }
+  blockquote {
+    margin: 12px 0 4px; padding-inline-start: 14px;
+    border-inline-start: 3px solid #92b4e6; color: var(--muted);
+  }
+  blockquote p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .tester { margin-top: 14px; display: grid; gap: 12px; }
+  .tester-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px;
+  }
+  .tester label {
+    display: flex; flex-direction: column; gap: 5px;
+    font-size: 13px; font-weight: 600; color: var(--muted); min-width: 0;
+  }
+  .tester input, .tester textarea {
+    width: 100%; min-width: 0; padding: 9px 11px;
+    border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    font: 400 14px/1.45 system-ui, sans-serif; color: var(--ink); background: var(--surface-tint);
+  }
+  #customResult {
+    margin: 0; padding: 11px 14px; border-radius: var(--radius-sm);
+    background: #eef4ff; color: var(--brand-deep); font-size: 14px; font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  #customResult[data-verdict=none] { background: #f2f4f8; color: #465570; }
+  #customResult[data-verdict=prompt] { background: var(--ok-bg); color: var(--ok); }
+
+  /* Benchmarks */
+  .bench-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 16px;
+  }
+  .metric-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  }
+  .metric-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .metric-kicker { font-size: 13px; font-weight: 650; color: var(--muted); }
+  .metric-badge {
+    font-size: 12px; font-weight: 700; color: var(--ok); background: var(--ok-bg);
+    padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums;
+  }
+  .metric-value {
+    font-size: clamp(28px, 4vw, 38px); font-weight: 760; letter-spacing: -.04em;
+    line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+  .metric-value span { font-size: 16px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; }
+  .bars { display: grid; gap: 8px; margin-top: 2px; }
+  .bar-row { display: grid; gap: 4px; }
+  .bar-meta {
+    display: flex; justify-content: space-between; gap: 8px;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .bar-meta strong { color: var(--ink); font-weight: 650; }
+  .track { height: 9px; border-radius: 999px; background: #e8eef8; overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; background: #9db4d6; }
+  .fill.after { background: var(--brand); }
+  .fill.zero { width: 4px; background: var(--ok); }
+  .metric-note { margin: auto 0 0; font-size: 13px; color: var(--subtle); line-height: 1.45; }
+
+  .micro-strip {
+    margin-top: 16px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 18px 20px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr)); gap: 16px;
+  }
+  .micro-item { display: grid; gap: 3px; min-width: 0; }
+  .micro-item b {
+    font-size: 22px; font-weight: 740; letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums; color: var(--brand-deep);
+  }
+  .micro-item span { font-size: 13px; color: var(--muted); }
+  .bench-foot { margin: 14px 0 0; font-size: 13px; color: var(--subtle); max-width: 78ch; }
+
+  /* Trust pipeline */
+  .steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 14px;
+  }
+  .step {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 18px; display: grid; gap: 8px; align-content: start;
+  }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--sky); color: var(--brand-deep);
+    font-size: 13px; font-weight: 750; display: grid; place-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .step h3 { margin: 2px 0 0; font-size: 16px; font-weight: 700; letter-spacing: -.015em; }
+  .step p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  /* Platforms */
+  .platforms {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px;
+  }
+  .plat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .plat-card h3 { margin: 0; font-size: 20px; letter-spacing: -.025em; }
+  .plat-card p { margin: 0; font-size: 15px; color: var(--muted); }
+  .plat-list { margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: 14px; display: grid; gap: 6px; }
+  .plat-card .link-row { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 650; }
+  .code-box {
+    margin-top: 16px; background: var(--brand-deep); color: #eef4ff;
+    border-radius: var(--radius-md); padding: 16px 20px; overflow-x: auto;
+    font: 500 13.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .code-box .dim { color: #8fb0e8; }
+
+  footer {
+    max-width: 980px; margin: 0 auto; padding: 24px 20px 56px;
+    border-top: 1px solid var(--border); font-size: 13.5px; color: var(--subtle);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn, .demo-nav button, #go, #secondary { transition: transform .15s ease, background-color .15s ease, border-color .15s ease; }
+    .btn:active, .demo-nav button:active, #go:active { transform: scale(.97); }
+    [data-step=wait] #letter { animation: fly .42s ease-out; }
+    [data-step=ready] #print, [data-step=done] #approved, [data-step=locked] #lock { animation: stamp .32s ease-out; }
+    [data-step=unlock] #print { animation: pulse .5s ease-out; }
+    [data-step=done] #boxes input { animation: pop .32s ease-out backwards; animation-delay: calc(var(--i) * 32ms); }
+    @keyframes fly { from { opacity: 0; transform: translate(-24px, 12px) rotate(-6deg); } }
+    @keyframes stamp { from { opacity: 0; transform: scale(.74); } 65% { transform: scale(1.05); } }
+    @keyframes pulse { 45% { color: #188887; transform: scale(.86); } }
+    @keyframes pop { from { color: transparent; border-color: #b7c6e0; } 50% { transform: translateY(-4px); } }
+  }
+  @media (max-width: 720px) {
+    .topbar { position: static; }
+    .topbar-inner { padding: 10px 16px; gap: 10px; }
+    .top-links { gap: 4px; }
+    .top-links a { font-size: 13px; padding: 6px 8px; }
+    main { padding-inline: 16px; }
+    .banner { border-radius: 14px; }
+    #stage { grid-template-columns: 100%; padding: 14px; border-radius: 18px; }
+    #stage::before { inset: 14px; }
+    #stage form { border-radius: 14px 14px 0 0; padding: 22px 6%; }
+    #stage aside {
+      min-height: 188px; border-radius: 0 0 14px 14px;
+      border-inline-start: 0; border-top: 2px dashed #b4c6df;
+    }
+    #stage aside::after { left: auto; right: -12px; top: -12px; bottom: auto; background: var(--sky); }
+    .site-host { font-size: 15px; }
+    #stage h3 { margin: 8px 0 16px; }
+    #boxes input { height: 50px; font-size: 24px; border-radius: 9px; }
+    #seal { width: 58px; height: 58px; margin-bottom: 6px; }
+    #verdict, #go { font-size: 19px; }
+    .demo-nav { display: grid; grid-template-columns: 1fr 1fr; }
+    .demo-nav button { padding: 10px 6px; font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><img alt="" width="30" height="30" src="media/icon-96.png">Quick Fill</a>
+    <nav class="top-links" aria-label="Primary">
+      <a href="#demo">Live demo</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#security">Security</a>
+      <a href="#install">Setup</a>
+      <a class="gh" href="https://github.com/ethaenall/quick-fill">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <img class="banner" src="media/quick-fill.webp" alt="Quick Fill. A folded paper bird delivers a sealed letter.">
+    <div class="hero-copy">
+      <span class="eyebrow">Open-source preview · AGPL-3.0</span>
+      <h1>Stay on the sign-in page.</h1>
+      <p class="lead">When a website asks for a verification code, Quick Fill checks your email or texts locally. If it finds a strong match, approve with Touch ID or Windows Hello—nothing ever leaves your machine.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demo">Try live demo</a>
+        <a class="btn btn-secondary" href="https://github.com/ethaenall/quick-fill">View source</a>
+        <a class="btn btn-secondary" href="media/Quick-Fill-demo.zip" download>Offline demo (ZIP)</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="demo" aria-labelledby="demo-heading">
+    <div class="sec-head">
+      <h2 id="demo-heading">Try the real matcher right here.</h2>
+      <p>This page runs Quick Fill’s production code matcher and form writer directly in your browser. Start with <strong>Temporary PIN</strong>, then try <strong>Applicant ID</strong>—same nine digits, different context.</p>
+    </div>
+
+    <div class="demo-nav" role="group" aria-label="Sample emails">
+      <button aria-pressed="true">Six digits</button>
+      <button>Mixed case</button>
+      <button>Temporary PIN</button>
+      <button>Applicant ID</button>
+    </div>
+
+    <div id="stage" data-step="wait">
+      <form autocomplete="off">
+        <div class="site-host">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3.5" y="8" width="13" height="10" rx="2.5"/><path d="M6 8V6a4 4 0 0 1 8 0V8"/>
+          </svg>
+          apply.example.edu
+        </div>
+        <h3>Verification code</h3>
+        <div id="boxes" inert></div>
+      </form>
+      <aside aria-label="Simulated approval">
+        <div id="seal" aria-hidden="true">
+          <svg id="letter" viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="36" rx="6"/>
+            <path d="M9 18 29 33Q32 35 35 33L55 18M9 47l14-12m32 12L41 35"/>
+            <circle cx="54" cy="15" r="7" fill="currentColor" stroke="#f6f9ff"/></svg>
+          <svg id="print" viewBox="0 0 64 64"><path d="M14 11C23 2 39 2 49 10M6 35C5 20 16 10 32 10C47 10 57 20 57 32M58 37l1 4M12 39C13 34 11 29 15 24M19 20C31 10 51 17 51 33C51 39 53 44 55 47M17 47C21 39 16 33 21 26C27 18 42 21 44 30M45 35C45 42 48 48 51 52M21 53C24 49 25 43 25 39M25 34C25 24 38 24 38 34C38 46 44 54 46 56M32 33C32 39 33 43 34 47M36 52L40 59M26 57L30 50M32 60l1-3"/></svg>
+          <svg id="approved" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#dcf5ed"/><path d="m19 33 9 9 17-20" stroke-width="4"/></svg>
+          <svg id="lock" viewBox="0 0 64 64"><rect x="13" y="28" width="38" height="28" rx="7"/><path d="M20 28V19a12 12 0 0 1 24 0v9M32 40v5"/></svg>
+        </div>
+        <span id="verdict" aria-live="polite">New email</span>
+        <button id="go" type="button" hidden>Approve fill</button>
+        <button id="secondary" type="button" hidden>Cancel</button>
+      </aside>
+    </div>
+
+    <p id="message" role="status"></p>
+
+    <div class="demo-details">
+      <details>
+        <summary>Read the sample email</summary>
+        <blockquote><b>admissions@example.edu</b><p id="email"></p></blockquote>
+      </details>
+      <details id="playground">
+        <summary>Test your own synthetic message (10 languages, 8-digit codes, trusted senders)</summary>
+        <div class="tester">
+          <div class="tester-row">
+            <label>Sign-in site hostname<input id="customHost" value="login.example.com" spellcheck="false"></label>
+            <label>Sender address<input id="customSender" value="security@example.com" spellcheck="false"></label>
+            <label>Trusted sender domain (optional)<input id="customTrusted" value="example.com" placeholder="e.g. example.com" spellcheck="false"></label>
+          </div>
+          <label>Synthetic message text (never paste real codes)<textarea id="customText" rows="3">Your verification code is 1234-5678.</textarea></label>
+          <p id="customResult" role="status"></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="benchmarks" aria-labelledby="bench-heading">
+    <div class="sec-head">
+      <h2 id="bench-heading">Measured, not guessed.</h2>
+      <p>The macOS helper sleeps between sign-ins instead of sitting resident all day, and the Rust WebAssembly mail parser reads full HTML messages in fractions of a millisecond.</p>
+    </div>
+
+    <div class="bench-grid">
+      <article class="metric-card">
+        <div class="metric-top">
+          <span class="metric-kicker">Idle footprint (WebKit tab)</span>
+          <span class="metric-badge">-93%</span>
+        </div>
+        <div class="metric-value">2.6 <span>MiB</span></div>
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-meta"><span>Always-on helper (0.5.0)</span><strong>36.0 MiB</strong></div>
+            <div class="track"><div class="fill" style="width:100%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>On-demand launch socket (0.5.1)</span><strong>2.6 MiB</strong></div>
+            <div class="track"><div class="fill after" style="width:7.2%"></div></div>
+          </div>
+        </div>
+        <p class="metric-note">Helper asleep in <strong>360 / 360</strong> idle Safari samples (0.0 MiB resident). <a href="https://github.com/ethaenall/quick-fill/blob/main/docs/IDLE.md">Idle benchmark →</a></p>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span class="metric-kicker">Late email pickup</span>
+          <span class="metric-badge">47× faster</span>
+        </div>
+        <div class="metric-value">13.5 <span>ms</span></div>
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-meta"><span>Periodic recheck (before)</span><strong>638.4 ms</strong></div>
+            <div class="track"><div class="fill" style="width:100%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Body-file watch (after)</span><strong>13.5 ms</strong></div>
+            <div class="track"><div class="fill after" style="width:2.5%"></div></div>
+          </div>
+        </div>
+        <p class="metric-note">Median across 12 late-body Safari arrival trials (<strong>21.5 ms</strong> to form submission; 16/16 exact). <a href="https://github.com/ethaenall/quick-fill/blob/main/docs/MAIL-LATENCY.md">Latency report →</a></p>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span class="metric-kicker">Peak fill memory (WebKit)</span>
+          <span class="metric-badge">-67%</span>
+        </div>
+        <div class="metric-value">46.8 <span>MiB</span></div>
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-meta"><span>Fixed notification layer</span><strong>142.1 MiB</strong></div>
+            <div class="track"><div class="fill" style="width:100%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Updated status layer</span><strong>46.8 MiB</strong></div>
+            <div class="track"><div class="fill after" style="width:32.9%"></div></div>
+          </div>
+        </div>
+        <p class="metric-note">Eliminated WebKit’s graphics-process spike across 50 synthetic fills. <a href="https://github.com/ethaenall/quick-fill/blob/main/docs/MEMORY.md">Memory report →</a></p>
+      </article>
+    </div>
+
+    <div class="micro-strip" aria-label="0.7.2 parser and verification suite measurements">
+      <div class="micro-item"><b>0.12 ms</b><span>52.6 KB HTML email parsed by Rust Wasm (p50, 0 crates)</span></div>
+      <div class="micro-item"><b>4.2 µs</b><span>Code extraction + origin-binding check (p50)</span></div>
+      <div class="micro-item"><b>0.59 s</b><span>Simulated Apple Mail &amp; Gmail pickup (2.7× faster)</span></div>
+      <div class="micro-item"><b>220+</b><span>Automated Node, Playwright, Swift &amp; Rust checks</span></div>
+    </div>
+
+    <p class="bench-foot">Apple M5 Pro · macOS · Node 22.23.1 · Rust 1.98.1. Safari/WebKit process footprint and arrival timings were measured on 0.5.x before the 0.7.0 signed mailbox rewrite and exclude provider delivery and human Touch ID time; Wasm parse and OTP matcher timings are measured on 0.7.2. <a href="https://github.com/ethaenall/quick-fill/blob/main/docs/RELEASE-STATUS.md">Verification status &amp; open hardware checks →</a></p>
+  </section>
+
+  <section id="security" aria-labelledby="sec-heading">
+    <div class="sec-head">
+      <h2 id="sec-heading">Built so a website can’t steal your codes.</h2>
+      <p>Web pages never see your inbox, credentials, or trusted-site list. Every code stays locked inside a signed native process until you explicitly approve the exact hostname.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Constant page widget</h3>
+        <p><strong>Review code</strong> mounts on field detection alone—even with an empty inbox—so sites cannot infer recent emails from button timing.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Isolated native mailbox</h3>
+        <p>Code-sign-verified XPC on macOS and a Rust companion on Windows scan recent mail and return only an opaque single-use handle.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Fresh OS approval</h3>
+        <p>Touch ID, Mac login password, or Windows Hello names the exact HTTPS hostname. Canceling or switching tabs keeps the code locked.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <h3>Verified fill, never Submit</h3>
+        <p>Rechecks live DOM focus, URL, and Inbox membership before filling single inputs or 4–8 split boxes—and never clicks Submit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-heading">
+    <div class="sec-head">
+      <h2 id="install-heading">Source preview for macOS and Windows.</h2>
+      <p>Quick Fill is an open-source developer preview. Signed public installers and browser store listings are pending; you can build and verify from source today.</p>
+    </div>
+
+    <div class="platforms">
+      <article class="plat-card">
+        <h3>Safari on macOS 14+</h3>
+        <p>Bundles an on-demand Apple Mail reader inside <strong>Quick Fill.app</strong>, with Messages and Direct Gmail available in the advanced source setup.</p>
+        <ul class="plat-list">
+          <li>Approve every fill with Touch ID or Mac login password</li>
+          <li>Gmail OAuth isolated in a private Keychain access group</li>
+          <li>Add custom portals in settings as <code>host @ sender.domain</code></li>
+        </ul>
+        <div class="link-row"><a href="https://github.com/ethaenall/quick-fill/blob/main/docs/INSTALLATION.md">macOS build &amp; setup guide →</a></div>
+      </article>
+
+      <article class="plat-card">
+        <h3>Chrome &amp; Edge on Windows 11</h3>
+        <p>Pairs the extension with a lightweight Rust companion. Connect a Gmail inbox already syncing in classic Outlook with zero API registration.</p>
+        <ul class="plat-list">
+          <li>Approve every fill with Windows Hello</li>
+          <li>Session-only mailbox connection—quitting forgets access</li>
+          <li>Optional direct Gmail / Microsoft Graph OAuth support</li>
+        </ul>
+        <div class="link-row"><a href="https://github.com/ethaenall/quick-fill/blob/main/docs/WINDOWS.md">Windows build &amp; setup guide →</a></div>
+      </article>
+    </div>
+
+    <pre class="code-box"><code><span class="dim"># Clone and run the local verification suite (Node 22.13+)</span>
+git clone https://github.com/ethaenall/quick-fill.git &amp;&amp; cd quick-fill
+npm ci --ignore-scripts
+npm run check &amp;&amp; npm test</code></pre>
+  </section>
+</main>
+
+<footer>
+  <div style="display:grid;gap:6px;max-width:68ch">
+    <div>Copyright © 2026 Ethan Birchenall · Licensed under <a href="https://github.com/ethaenall/quick-fill/blob/main/LICENSE">GNU AGPL-3.0-only</a>.</div>
+    <div><strong>Use at your own risk:</strong> Provided “AS IS”, without warranty of any kind. To the maximum extent permitted by applicable law, the author and contributors are not liable for any damages or losses arising from using this software (see AGPLv3 Sections 15–16).</div>
+  </div>
+  <nav aria-label="Footer">
+    <a href="https://github.com/ethaenall/quick-fill/blob/main/PRIVACY.md">Privacy</a>
+    <a href="https://github.com/ethaenall/quick-fill/blob/main/docs/SECURITY-REVIEW.md">Security review</a>
+    <a href="https://github.com/ethaenall/quick-fill/blob/main/SECURITY.md">Report a vulnerability</a>
+    <a href="https://github.com/ethaenall/quick-fill/blob/main/CHANGELOG.md">Changelog</a>
+  </nav>
+</footer>
+
+<script type="module">DEMO_SCRIPT</script>
+</body>
+</html>
