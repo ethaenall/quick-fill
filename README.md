@@ -6,6 +6,7 @@
 If it finds a strong match, just approve the fill with Touch ID or Windows Hello.</p>
 
 <p align="center">
+  <a href="https://youtu.be/mxYQddZCnNQ"><strong>Demo video</strong></a> ·
   <a href="https://ethaenall.github.io/quick-fill/"><strong>Live demo</strong></a> ·
   <a href="docs/INSTALLATION.md"><strong>macOS</strong></a> ·
   <a href="docs/WINDOWS.md"><strong>Windows preview</strong></a> ·
@@ -30,6 +31,11 @@ If it finds a strong match, just approve the fill with Touch ID or Windows Hello
 <p align="center">
   Prefer to run it offline? <a href="docs/media/Quick-Fill-demo.zip?raw=true"><strong>Download the offline demo (ZIP)</strong></a> or run <code>npm run build:demo</code>.<br>
   Uses Quick Fill’s real <a href="helper/lib/otp.mjs">matching rules</a> and <a href="extension/shared.js">form writer</a>—no inbox, extension, or network requests.
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/mxYQddZCnNQ"><img src="docs/media/demo-video.jpg" width="700" alt="Watch the 2-minute Quick Fill demo video on YouTube"></a><br>
+  <a href="https://youtu.be/mxYQddZCnNQ"><strong>Watch the 2-minute demo video on YouTube</strong></a>
 </p>
 
 ## Try the tricky cases
